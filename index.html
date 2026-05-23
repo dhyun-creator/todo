@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo 앱</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 스플래시 화면 -->
+  <div id="splash-screen" class="splash-screen">
+    <div class="splash-bg-circle splash-bg-circle--1"></div>
+    <div class="splash-bg-circle splash-bg-circle--2"></div>
+
+    <div class="splash-body">
+      <div class="splash-logo">
+        <div class="splash-logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4"/>
+            <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+          </svg>
+        </div>
+        <h1 class="splash-title">Todo</h1>
+        <p class="splash-subtitle">할 일을 간편하게 관리하세요</p>
+      </div>
+
+      <ul class="splash-features">
+        <li class="splash-feature">
+          <span class="splash-feature-icon">✅</span>
+          <span>빠른 할 일 추가 및 관리</span>
+        </li>
+        <li class="splash-feature">
+          <span class="splash-feature-icon">🔒</span>
+          <span>개인 계정으로 데이터 보호</span>
+        </li>
+        <li class="splash-feature">
+          <span class="splash-feature-icon">💾</span>
+          <span>새로고침해도 데이터 유지</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="splash-footer">
+      <button class="btn splash-btn" id="splashStartBtn">시작하기</button>
+      <p class="splash-hint">이미 계정이 있으면 자동으로 로그인됩니다</p>
+    </div>
+  </div>
+
+  <!-- 인증 화면 -->
+  <div id="auth-screen" class="auth-screen hidden">
+    <div class="auth-card">
+
+      <!-- 다크 브라운 상단 헤더 -->
+      <div class="auth-card-header">
+        <div class="auth-logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"
+               stroke-linecap="round" stroke-linejoin="round"
+               xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 11l3 3L22 4"/>
+            <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+          </svg>
+        </div>
+        <h1 class="auth-title">Todo</h1>
+        <p class="auth-subtitle">할 일을 간편하게 관리하세요</p>
+      </div>
+
+      <!-- 폼 영역 -->
+      <div class="auth-body">
+        <div class="auth-tabs" role="tablist">
+          <button class="auth-tab active" id="tab-login" role="tab"
+                  aria-selected="true" onclick="switchAuthTab('login')">로그인</button>
+          <button class="auth-tab" id="tab-signup" role="tab"
+                  aria-selected="false" onclick="switchAuthTab('signup')">회원가입</button>
+        </div>
+
+        <!-- 로그인 폼 -->
+        <form id="login-form" class="auth-form" onsubmit="handleLogin(event)">
+          <div class="field-group">
+            <label for="login-email">이메일</label>
+            <input type="email" id="login-email" class="auth-input"
+                   placeholder="user@example.com" autocomplete="email" required />
+          </div>
+          <div class="field-group">
+            <label for="login-password">패스워드</label>
+            <input type="password" id="login-password" class="auth-input"
+                   placeholder="••••••" autocomplete="current-password" required />
+          </div>
+          <p class="auth-error" id="login-error"></p>
+          <button type="submit" class="btn btn-primary btn-full">로그인</button>
+          <p class="auth-switch">계정이 없으신가요?
+            <button type="button" class="link-btn" onclick="switchAuthTab('signup')">회원가입</button>
+          </p>
+        </form>
+
+        <!-- 회원가입 폼 -->
+        <form id="signup-form" class="auth-form hidden" onsubmit="handleSignup(event)">
+          <div class="field-group">
+            <label for="signup-email">이메일</label>
+            <input type="email" id="signup-email" class="auth-input"
+                   placeholder="user@example.com" autocomplete="email" required />
+          </div>
+          <div class="field-group">
+            <label for="signup-password">패스워드</label>
+            <input type="password" id="signup-password" class="auth-input"
+                   placeholder="6자 이상" autocomplete="new-password" required />
+          </div>
+          <div class="field-group">
+            <label for="signup-confirm">패스워드 확인</label>
+            <input type="password" id="signup-confirm" class="auth-input"
+                   placeholder="패스워드 재입력" autocomplete="new-password" required />
+          </div>
+          <p class="auth-error" id="signup-error"></p>
+          <button type="submit" class="btn btn-primary btn-full">회원가입</button>
+          <p class="auth-switch">이미 계정이 있으신가요?
+            <button type="button" class="link-btn" onclick="switchAuthTab('login')">로그인</button>
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Todo 메인 화면 -->
+  <div id="todo-screen" class="hidden">
+
+    <!-- 다크 브라운 헤더 -->
+    <header class="app-header">
+      <div class="header-logo">
+        <div class="header-logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"
+               stroke-linecap="round" stroke-linejoin="round"
+               xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 11l3 3L22 4"/>
+            <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+          </svg>
+        </div>
+        <h1>Todo</h1>
+      </div>
+      <div class="header-right">
+        <div class="user-badge">
+          <div class="user-avatar" id="userAvatar"></div>
+          <span class="user-email" id="userEmail"></span>
+        </div>
+        <button class="btn btn-logout" onclick="handleLogout()">로그아웃</button>
+      </div>
+    </header>
+
+    <!-- 메인 콘텐츠 (헤더 위로 올라오는 카드) -->
+    <main class="main-content">
+      <form class="input-form" id="todoForm">
+        <input
+          type="text"
+          id="todoInput"
+          class="todo-input"
+          placeholder="할 일을 입력하세요..."
+          autocomplete="off"
+          maxlength="200"
+        />
+        <button type="submit" class="btn btn-add">추가</button>
+      </form>
+
+      <nav class="filter-tabs" role="tablist">
+        <button class="tab active" data-filter="all" role="tab" aria-selected="true">전체</button>
+        <button class="tab" data-filter="active" role="tab" aria-selected="false">미완료</button>
+        <button class="tab" data-filter="completed" role="tab" aria-selected="false">완료</button>
+      </nav>
+
+      <div class="stats-bar">
+        <span class="stats-count" id="itemCount"></span>
+        <button class="btn btn-clear" id="clearCompleted">완료 항목 삭제</button>
+      </div>
+
+      <ul class="todo-list" id="todoList" aria-label="할 일 목록"></ul>
+    </main>
+
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
